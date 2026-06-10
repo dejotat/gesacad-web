@@ -5,19 +5,53 @@ import './AdminHome.css'
 function AdminHome() {
   const navigate = useNavigate()
   const [seccion, setSeccion] = useState('dashboard')
-
-  /* Estado para guardar los estudiantes que vienen del backend */
   const [estudiantes, setEstudiantes] = useState([])
 
-  /* useEffect se ejecuta cuando el componente carga */
-  useEffect(() => {
+  /* Estado del formulario */
+  const [nombre, setNombre] = useState('')
+  const [correo, setCorreo] = useState('')
+  const [curso, setCurso] = useState('')
+  const [mensaje, setMensaje] = useState('')
+
+  /* Función para traer estudiantes del backend */
+  function cargarEstudiantes() {
     fetch('http://localhost:3001/estudiantes')
       .then(res => res.json())
       .then(datos => setEstudiantes(datos))
+  }
+
+  useEffect(() => {
+    cargarEstudiantes()
   }, [])
 
   function cerrarSesion() {
     navigate('/')
+  }
+
+  /* Función para agregar estudiante */
+  async function agregarEstudiante() {
+    if (!nombre || !correo || !curso) {
+      setMensaje('⚠️ Completa todos los campos')
+      return
+    }
+
+    const respuesta = await fetch('http://localhost:3001/estudiantes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre, correo, curso })
+    })
+
+    const datos = await respuesta.json()
+
+    if (datos.ok) {
+      setMensaje('✅ Estudiante agregado exitosamente')
+      setNombre('')
+      setCorreo('')
+      setCurso('')
+      cargarEstudiantes()
+    } else {
+      setMensaje('❌ Error al agregar estudiante')
+    }
   }
 
   return (
@@ -27,6 +61,7 @@ function AdminHome() {
         <p>Panel Administrador</p>
         <button onClick={() => setSeccion('dashboard')}>📊 Dashboard</button>
         <button onClick={() => setSeccion('estudiantes')}>👨‍🎓 Estudiantes</button>
+        <button onClick={() => setSeccion('agregar')}>➕ Agregar Estudiante</button>
         <button onClick={() => setSeccion('profesores')}>👨‍🏫 Profesores</button>
         <button onClick={() => setSeccion('cursos')}>📚 Cursos</button>
         <button onClick={cerrarSesion}>🚪 Cerrar Sesión</button>
@@ -71,7 +106,6 @@ function AdminHome() {
                 </tr>
               </thead>
               <tbody>
-                {/* Recorre el array y crea una fila por cada estudiante */}
                 {estudiantes.map((e) => (
                   <tr key={e.id}>
                     <td>{e.id}</td>
@@ -82,6 +116,32 @@ function AdminHome() {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {seccion === 'agregar' && (
+          <div className="formulario">
+            <h2>➕ Agregar Estudiante</h2>
+
+            <input
+              placeholder="Nombre completo"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+            />
+            <input
+              placeholder="Correo electrónico"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+            />
+            <input
+              placeholder="Curso"
+              value={curso}
+              onChange={(e) => setCurso(e.target.value)}
+            />
+
+            <button onClick={agregarEstudiante}>Guardar Estudiante</button>
+
+            {mensaje && <p className="exito">{mensaje}</p>}
           </div>
         )}
 

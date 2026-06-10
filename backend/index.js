@@ -54,6 +54,20 @@ app.get('/estudiantes', (req, res) => {
   })
 })
 
+/* Ruta para agregar estudiante */
+app.post('/estudiantes', (req, res) => {
+  const { nombre, correo, curso } = req.body
+
+  db.query(
+    'INSERT INTO estudiantes (nombre, correo, curso) VALUES (?, ?, ?)',
+    [nombre, correo, curso],
+    (err, resultado) => {
+      if (err) return res.json({ ok: false, mensaje: 'Error al guardar' })
+      res.json({ ok: true, mensaje: 'Estudiante agregado', id: resultado.insertId })
+    }
+  )
+})
+
 app.listen(3001, () => {
   console.log('🚀 Servidor corriendo en http://localhost:3001')
 })
