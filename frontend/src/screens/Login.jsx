@@ -10,6 +10,11 @@ function Login() {
   const navigate = useNavigate()
 
   async function handleLogin() {
+    // aquí va tu validación de usuario y contraseña
+    if (usuario === "" || password === "") {
+        setError("obligatorio rellenar los campos")
+        return   
+    }
     setCargando(true)
     setError('')
 
