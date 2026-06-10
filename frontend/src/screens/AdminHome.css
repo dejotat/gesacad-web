@@ -52,3 +52,75 @@
   color: #1a237e;
   margin-bottom: 8px;
 }
+
+/* Fila de tarjetas estadísticas */
+.cards-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* Cada tarjeta */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Emoji grande arriba */
+.card .icono {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+/* Número grande */
+.card .numero {
+  font-size: 36px;
+  font-weight: bold;
+  color: #1a237e;
+}
+
+/* Texto abajo */
+.card .etiqueta {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* Tabla de estudiantes */
+.tabla-container {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 32px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.tabla-container h2 {
+  color: #1a237e;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #1a237e;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f5f5f5;
+}

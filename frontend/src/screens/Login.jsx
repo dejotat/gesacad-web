@@ -5,15 +5,32 @@ import './Login.css'
 function Login() {
   const [usuario, setUsuario] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState('')        
+  const [cargando, setCargando] = useState(false)
   const navigate = useNavigate()
 
-  function handleLogin() {
-    if (usuario === 'admin' && password === '1234') {
-      navigate('/admin')
-    } else if (usuario === 'estudiante' && password === '1234') {
-      navigate('/student')
+  async function handleLogin() {
+    setCargando(true)
+    setError('')
+
+    /* Llama al backend en lugar de validar en React */
+    const respuesta = await fetch('http://localhost:3001/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usuario, password })
+    })
+
+    const datos = await respuesta.json()
+    setCargando(false)
+
+    if (datos.ok) {
+      if (datos.rol === 'admin') {
+        navigate('/admin')
+      } else if (datos.rol === 'estudiante') {
+        navigate('/student')
+      }
     } else {
-      alert('Usuario o contraseña incorrectos')
+      setError(datos.mensaje)
     }
   }
 
@@ -22,6 +39,7 @@ function Login() {
       <div className="login-card">
         <h1>🎓 GESACAD</h1>
         <p>Campus Virtual</p>
+
         <input
           placeholder="Usuario"
           value={usuario}
@@ -33,7 +51,13 @@ function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button onClick={handleLogin}>Ingresar</button>
+
+        {/* Muestra error si las credenciales son incorrectas */}
+        {error && <p style={{ color: 'red', fontSize: '14px' }}>{error}</p>}
+
+        <button onClick={handleLogin}>
+          {cargando ? 'Cargando...' : 'Ingresar'}
+        </button>
       </div>
     </div>
   )
